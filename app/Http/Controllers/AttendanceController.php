@@ -21,14 +21,37 @@ class AttendanceController extends Controller
 
     public function index()
     {
+        $today = today();
+
         $currentMealType = MealTimeSetting::getCurrentMealType();
+
+        // Data tabel: hanya meal type yang sedang aktif
         $attendances = AttendanceLog::with('employee')
-            ->whereDate('attendance_date', today())
+            ->whereDate('attendance_date', $today)
             ->where('meal_type', $currentMealType)
             ->latest('attendance_time')
             ->get();
 
-        return view('attendance.index', compact('currentMealType', 'attendances'));
+        // Summary: seluruh jenis makanan hari ini
+        $summary = AttendanceLog::whereDate('attendance_date', $today)
+            ->selectRaw("
+                COALESCE(SUM(CASE WHEN meal_type = ? THEN quantity ELSE 0 END), 0) AS breakfast,
+                COALESCE(SUM(CASE WHEN meal_type = ? THEN quantity ELSE 0 END), 0) AS lunch,
+                COALESCE(SUM(CASE WHEN meal_type = ? THEN quantity ELSE 0 END), 0) AS dinner,
+                COALESCE(SUM(CASE WHEN order_type = ? THEN quantity ELSE 0 END), 0) AS menu_sehat
+            ", [
+                'breakfast',
+                'lunch',
+                'dinner',
+                'Menu Sehat'
+            ])
+            ->first();
+
+        return view('attendance.index', compact(
+            'currentMealType',
+            'attendances',
+            'summary'
+        ));
     }
 
     public function checkIn(Request $request)

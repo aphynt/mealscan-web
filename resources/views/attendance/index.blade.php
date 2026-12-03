@@ -327,6 +327,50 @@ body {
     }
 }
 
+
+/* ===== SUMMARY ABSENSI ===== */
+.attendance-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0 22px;
+}
+.attendance-summary-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 125px;
+    padding: 16px 18px;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(30,64,175,.07);
+}
+.attendance-summary-card::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    right: -25px;
+    bottom: -35px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.45);
+}
+.summary-breakfast { background: linear-gradient(135deg, #fff7d6, #ffedaa); color: #854d0e; }
+.summary-lunch { background: linear-gradient(135deg, #dff5ff, #c7edff); color: #075985; }
+.summary-dinner { background: linear-gradient(135deg, #eee7ff, #ddd2ff); color: #5b21b6; }
+.summary-healthy { background: linear-gradient(135deg, #e0fbe9, #c8f5d7); color: #166534; }
+.summary-icon { font-size: 23px; line-height: 1; margin-bottom: 9px; }
+.summary-label { font-size: 11px; font-weight: 800; letter-spacing: .8px; opacity: .85; }
+.summary-value { font-size: 30px; line-height: 1.1; font-weight: 900; margin-top: 5px; font-variant-numeric: tabular-nums; }
+.summary-caption { font-size: 11px; font-weight: 600; opacity: .75; margin-top: 3px; }
+@media (max-width: 1100px) {
+    .attendance-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+    .attendance-summary-grid { gap: 8px; }
+    .attendance-summary-card { min-height: 112px; padding: 13px; }
+    .summary-value { font-size: 25px; }
+}
+
 </style>
 @section('content')
 <div class="min-h-screen bg-[#ffffff] flex">
@@ -403,6 +447,35 @@ body {
                     Jam makan sudah tutup
                 </span>
             @endif
+        </div>
+
+
+        <!-- SUMMARY ABSENSI HARI INI -->
+        <div class="attendance-summary-grid">
+            <div class="attendance-summary-card summary-breakfast">
+                <div class="summary-icon">🌅</div>
+                <div class="summary-label">BREAKFAST</div>
+                <div class="summary-value">{{ number_format($summary->breakfast ?? 0) }}</div>
+                <div class="summary-caption">Porsi</div>
+            </div>
+            <div class="attendance-summary-card summary-lunch">
+                <div class="summary-icon">☀️</div>
+                <div class="summary-label">LUNCH</div>
+                <div class="summary-value">{{ number_format($summary->lunch ?? 0) }}</div>
+                <div class="summary-caption">Porsi</div>
+            </div>
+            <div class="attendance-summary-card summary-dinner">
+                <div class="summary-icon">🌙</div>
+                <div class="summary-label">DINNER</div>
+                <div class="summary-value">{{ number_format($summary->dinner ?? 0) }}</div>
+                <div class="summary-caption">Porsi</div>
+            </div>
+            <div class="attendance-summary-card summary-healthy">
+                <div class="summary-icon">🥗</div>
+                <div class="summary-label">MENU SEHAT</div>
+                <div class="summary-value">{{ number_format($summary->menu_sehat ?? 0) }}</div>
+                <div class="summary-caption">Porsi</div>
+            </div>
         </div>
 
         <!-- Table -->
