@@ -371,6 +371,177 @@ body {
     .summary-value { font-size: 25px; }
 }
 
+
+/* ===== FULLSCREEN: hanya tabel absensi yang scroll ===== */
+html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden !important;
+    overscroll-behavior: none;
+}
+.min-h-screen.bg-\[\#ffffff\].flex {
+    width: 100%;
+    height: 100vh;
+    min-height: 0 !important;
+    max-height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+    align-items: stretch;
+    gap: 16px;
+    padding: 14px;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child,
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) {
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(10px, 1.8vw, 24px) !important;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child > div {
+    width: 100%;
+    max-width: 680px;
+    max-height: 100%;
+    box-sizing: border-box;
+    padding: clamp(12px, 1.8vw, 22px);
+    overflow: hidden;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child h2 {
+    margin-bottom: 8px;
+    font-size: clamp(20px, 2vw, 28px);
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child > div > div:first-child {
+    margin-bottom: 5px;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child > div > div:first-child img {
+    max-height: 54px;
+    width: auto;
+    max-width: 90%;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child > div > div:nth-of-type(2) {
+    margin-bottom: 10px;
+    padding: 6px;
+}
+#video {
+    width: 100%;
+    height: auto;
+    max-height: min(38vh, 340px);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child .space-y-4 {
+    margin-bottom: 10px;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child .space-y-4 > div {
+    margin-bottom: 6px;
+}
+#nik {
+    height: 42px;
+    font-size: 22pt !important;
+}
+#nama {
+    min-height: 40px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+}
+#submitBtn {
+    padding-top: 11px;
+    padding-bottom: 11px;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(12px, 1.8vw, 24px) !important;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) > .flex:first-child {
+    flex: 0 0 auto;
+    margin-bottom: 10px;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) h2 {
+    font-size: clamp(20px, 2vw, 28px);
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) #clock {
+    font-size: clamp(24px, 2.5vw, 34px);
+    line-height: 1.1;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) > .mb-4 {
+    flex: 0 0 auto;
+    margin-bottom: 8px;
+}
+.attendance-summary-grid {
+    flex: 0 0 auto;
+    gap: 9px;
+    margin: 3px 0 10px;
+}
+.attendance-summary-card {
+    min-height: 90px;
+    padding: 10px 12px;
+}
+.summary-icon {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+.summary-value {
+    font-size: clamp(22px, 2vw, 27px);
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) > .bg-white.rounded-xl {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) > .bg-white.rounded-xl > .overflow-x-auto {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none !important;
+    height: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+.min-h-screen.bg-\[\#ffffff\].flex thead {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) > .mt-6 {
+    flex: 0 0 auto;
+    margin-top: 6px;
+}
+@media (max-height: 800px) and (min-width: 761px) {
+    .min-h-screen.bg-\[\#ffffff\].flex { gap: 10px; padding: 9px; }
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child,
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) { padding: 10px !important; }
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child > div { padding: 10px; }
+    #video { max-height: 30vh; }
+    .attendance-summary-card { min-height: 74px; padding: 7px 9px; }
+    .summary-icon { font-size: 16px; margin-bottom: 3px; }
+    .summary-value { font-size: 21px; }
+}
+@media (max-width: 760px) {
+    html, body { height: auto; min-height: 100%; overflow: auto !important; }
+    .min-h-screen.bg-\[\#ffffff\].flex {
+        height: auto; min-height: 100vh; max-height: none;
+        overflow: visible; flex-direction: column;
+    }
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child,
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) {
+        height: auto; max-height: none; overflow: visible;
+    }
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) { min-height: 650px; }
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) > .bg-white.rounded-xl { min-height: 360px; }
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) > .bg-white.rounded-xl > .overflow-x-auto { min-height: 360px; }
+}
+
 </style>
 @section('content')
 <div class="min-h-screen bg-[#ffffff] flex">
