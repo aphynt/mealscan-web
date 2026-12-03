@@ -483,14 +483,14 @@ body {
             <div class="overflow-x-auto" style="max-height: calc(100vh - 250px);">
                 <table class="min-w-full">
                     <thead class="bg-blue-100 sticky top-0">
-                        <tr>
+                        <tr class="text-left">
                             <th class="px-4 py-3 text-xs font-bold">No.</th>
                             <th class="px-4 py-3 text-xs font-bold">NIK</th>
                             <th class="px-4 py-3 text-xs font-bold">Nama</th>
                             <th class="px-4 py-3 text-xs font-bold">Tanggal & Waktu</th>
                             <th class="px-4 py-3 text-xs font-bold">Jumlah</th>
                             <th class="px-4 py-3 text-xs font-bold">Order Type</th>
-                            <th class="px-4 py-3 text-xs font-bold">Kategori</th>
+                            {{-- <th class="px-4 py-3 text-xs font-bold">Kategori</th> --}}
                             <th class="px-4 py-3 text-xs font-bold">Wajah</th>
                         </tr>
                     </thead>
@@ -503,15 +503,23 @@ body {
                             <td class="px-4 py-3">{{ $a->employee->name ?? '-' }}</td>
                             <td class="px-4 py-3">{{ $a->attendance_time->format('d/m/Y H:i') }}</td>
                             <td class="px-4 py-3 font-semibold">{{ $a->quantity }}</td>
-                            <td class="px-4 py-">{{ $a->order_type }}</td>
+                            {{-- <td class="px-4 py-">{{ $a->order_type }}</td> --}}
                             <td class="px-4 py-3">
+                                <span class="px-2 py-1 rounded text-xs font-semibold
+                                    @if($a->order_type==='Take Away') bg-yellow-100 text-yellow-800
+                                    @elseif($a->order_type==='Dine In') bg-blue-100 text-blue-800
+                                    @else bg-purple-100 text-purple-800 @endif">
+                                    {{ ucfirst($a->order_type) }}
+                                </span>
+                            </td>
+                            {{-- <td class="px-4 py-3">
                                 <span class="px-2 py-1 rounded text-xs font-semibold
                                     @if($a->meal_type==='breakfast') bg-yellow-100 text-yellow-800
                                     @elseif($a->meal_type==='lunch') bg-blue-100 text-blue-800
                                     @else bg-purple-100 text-purple-800 @endif">
                                     {{ ucfirst($a->meal_type) }}
                                 </span>
-                            </td>
+                            </td> --}}
                             {{-- <td class="px-4 py-3">
                                 @if($a->is_real_face === null)
                                     <span class="px-2 py-1 rounded text-xs font-semibold bg-gray-100 text-gray-600">N/A</span>
