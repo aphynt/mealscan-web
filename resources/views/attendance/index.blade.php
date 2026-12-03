@@ -1,7 +1,333 @@
 @extends('layouts.app')
 
 @section('title', 'Face Recognition Attendance')
+<style>
 
+.robot-modal {
+    width: 100%;
+    max-width: 760px;
+    padding: 38px 48px;
+    border-radius: 32px;
+    background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .28);
+    text-align: center;
+    animation: modalPop .4s cubic-bezier(.2,.8,.2,1);
+}
+
+.robot-scene {
+    height: 330px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto 18px;
+}
+
+.robot-image {
+    width: 310px;
+    height: 310px;
+    object-fit: contain;
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
+.robot-shadow {
+    width: 150px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(50, 100, 150, .13);
+    position: absolute;
+    bottom: 12px;
+    filter: blur(2px);
+    animation: shadowFloat 2.2s ease-in-out infinite;
+}
+
+.robot-modal-title {
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.robot-modal-message {
+    color: #475569;
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0 auto 24px;
+    overflow-wrap: anywhere;
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: translateY(18px) scale(.94); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shadowFloat {
+    0%, 100% { transform: scaleX(1); opacity: .45; }
+    50%      { transform: scaleX(.72); opacity: .2; }
+}
+
+@media(max-width: 640px) {
+    .robot-modal {
+        padding: 25px 18px;
+        max-width: 95%;
+        border-radius: 24px;
+    }
+
+    .robot-scene {
+        height: 250px;
+    }
+
+    .robot-image {
+        width: 240px;
+        height: 240px;
+    }
+
+    .robot-modal-title {
+        font-size: 25px;
+    }
+
+    .robot-modal-message {
+        font-size: 15px;
+    }
+}
+
+
+/* ===== VISUAL REFRESH: bright, clean attendance dashboard ===== */
+:root {
+    --att-blue: #2563eb;
+    --att-cyan: #06b6d4;
+    --att-green: #16a34a;
+    --att-ink: #172554;
+    --att-muted: #64748b;
+}
+
+body {
+    background: #f3f8ff;
+    color: var(--att-ink);
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 8% 8%, rgba(186, 230, 253, .22), transparent 30%),
+        linear-gradient(135deg, #ffffff 0%, #fbfdff 52%, #f5faff 100%) !important;
+    gap: 22px;
+    padding: 22px;
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child {
+    width: 50%;
+    padding: 34px !important;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 28px;
+    background: linear-gradient(155deg, #f4fcff 0%, #f5f8ff 52%, #fffaff 100%);
+    box-shadow: 0 18px 50px rgba(37, 99, 235, .10);
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child > div {
+    max-width: 680px;
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 24px;
+    background: rgba(255,255,255,.94);
+    box-shadow: 0 12px 35px rgba(30, 64, 175, .08);
+    backdrop-filter: blur(12px);
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child h2 {
+    color: #174ea6 !important;
+    letter-spacing: -.7px;
+    text-shadow: 0 2px 12px rgba(37,99,235,.10);
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child > div > div:nth-of-type(2) {
+    padding: 8px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #60a5fa, #22d3ee, #a78bfa);
+    box-shadow: 0 12px 28px rgba(37,99,235,.18);
+}
+
+#video {
+    display: block;
+    border-radius: 16px;
+    background: #dbeafe;
+    min-height: 260px;
+    object-fit: cover;
+}
+
+#nik, #nama {
+    border: 1px solid #cbdcf5 !important;
+    background: #f8fcff !important;
+    color: #1e3a8a !important;
+    font-weight: 700;
+    box-shadow: inset 0 1px 3px rgba(30,64,175,.05);
+}
+
+#nik:focus, #nama:focus {
+    outline: 3px solid rgba(56,189,248,.22);
+}
+
+#submitBtn {
+    border: 0;
+    border-radius: 14px !important;
+    background: linear-gradient(100deg, #16a34a, #22c55e 55%, #14b8a6) !important;
+    box-shadow: 0 10px 22px rgba(22,163,74,.22) !important;
+    letter-spacing: .8px;
+}
+
+#submitBtn:hover {
+    filter: brightness(1.04);
+    box-shadow: 0 14px 28px rgba(22,163,74,.28) !important;
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) {
+    width: 50%;
+    border: 1px solid #e4efff;
+    border-radius: 28px;
+    background: #ffffff !important;
+    box-shadow: 0 18px 50px rgba(30,64,175,.09);
+    padding: 34px !important;
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) h2 {
+    color: #173b7a !important;
+    letter-spacing: -.8px;
+}
+
+#clock {
+    color: #2563eb !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) .bg-white.rounded-xl {
+    border: 1px solid #e5efff;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(37,99,235,.08) !important;
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex table {
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #334155;
+    font-size: 13px;
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex thead {
+    background: linear-gradient(90deg, #eaf4ff, #e5fbff) !important;
+    color: #1e40af;
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex th {
+    white-space: nowrap;
+    letter-spacing: .25px;
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex tbody tr:nth-child(even) {
+    background: #fcfeff;
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex tbody tr:hover {
+    background: #f2faff;
+}
+
+.min-h-screen.bg-\[\#ffffff\].flex td {
+    border-bottom: 1px solid #edf2fb;
+}
+
+#antiSpoofStatus {
+    border: 1px solid rgba(255,255,255,.55);
+    backdrop-filter: blur(8px);
+}
+
+#submitModal > div {
+    border: 1px solid #dbeafe;
+    border-radius: 24px !important;
+    box-shadow: 0 25px 70px rgba(15,23,42,.25) !important;
+}
+
+#submitModal h2 {
+    color: #1d4ed8;
+}
+
+#submitModal #modalQuantity {
+    border: 2px solid #bfdbfe;
+    background: #f0f9ff;
+    color: #1e40af;
+}
+
+#submitModal .order-type-btn {
+    border-radius: 12px !important;
+}
+
+#submitModal #btnKirim {
+    border-radius: 12px !important;
+    background: linear-gradient(100deg, #16a34a, #14b8a6) !important;
+    box-shadow: 0 8px 18px rgba(22,163,74,.18);
+}
+
+#modal {
+    background: rgba(15, 35, 75, .52) !important;
+    backdrop-filter: blur(7px);
+}
+
+.robot-modal {
+    border: 1px solid rgba(255,255,255,.9);
+    background:
+        radial-gradient(circle at 50% 0%, rgba(186,230,253,.65), transparent 42%),
+        linear-gradient(160deg, #ffffff 0%, #eff8ff 58%, #f3f0ff 100%) !important;
+}
+
+@media (max-width: 1024px) {
+    .min-h-screen.bg-\[\#ffffff\].flex {
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child,
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) {
+        padding: 22px !important;
+    }
+
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child > div {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 760px) {
+    .min-h-screen.bg-\[\#ffffff\].flex {
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child,
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) {
+        width: 100%;
+        padding: 18px !important;
+        border-radius: 22px;
+    }
+
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child > div {
+        padding: 16px;
+    }
+
+    .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) > div:first-child {
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    #clock {
+        font-size: 28px !important;
+    }
+
+    #nik {
+        font-size: 22pt !important;
+    }
+}
+
+</style>
 @section('content')
 <div class="min-h-screen bg-[#ffffff] flex">
     <!-- Left Side -->
@@ -246,11 +572,16 @@
 
     </div>
 </div>
+<!-- Preload animasi robot agar gambar sudah siap sebelum modal dibuka -->
+<link rel="preload" as="image" href="{{ asset('images/robot-absensi-berhasil-animasi.svg') }}" fetchpriority="high">
+<link rel="preload" as="image" href="{{ asset('images/robot-absensi-gagal-animasi.svg') }}" fetchpriority="high">
+
 <!-- GENERIC MODAL -->
-<div id="modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-    <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
-        <div id="modalContent" class="text-center"></div>
-    </div>
+<div id="modal"
+     class="hidden fixed inset-0 items-center justify-center z-[9999] p-4">
+
+    <div id="modalContent" class="w-full flex justify-center"></div>
+
 </div>
 
 <!-- CSRF meta jika layout belum menyertakan -->
@@ -580,18 +911,24 @@ async function submitAttendance() {
 
         if (data.success) {
             closeSubmitModal();
-            showModal("success", "Berhasil", data.message, true);
+
+            showModal("success", "Berhasil", data.message);
+
             setTimeout(() => {
-                modal.classList.add("hidden");
+                document.getElementById("modal").classList.add("hidden");
                 location.reload();
-            }, 3000);
+            }, 2000);
+
         } else {
             closeSubmitModal();
+
             showModal("error", "Gagal", data.message);
+
             setTimeout(() => {
-                modal.classList.add("hidden");
+                document.getElementById("modal").classList.add("hidden");
                 location.reload();
-            }, 3000);
+            }, 2000);
+
         }
 
     } catch (e) {
@@ -604,101 +941,94 @@ async function submitAttendance() {
 
         showModal("error", "Gagal", "Terjadi kesalahan. Coba lagi.");
         setTimeout(() => {
-            modal.classList.add("hidden");
+            document.getElementById("modal").classList.add("hidden");
             location.reload();
         }, 3000);
     }
 }
 
 function showModal(type, title, message, reload = false) {
-
     const modal = document.getElementById("modal");
+    const modalContent = document.getElementById("modalContent");
 
-    // ================= CONFIG TIPE =================
+    const isSuccess = type === "success";
+
     const config = {
         success: {
-            color: "#22c55e",
-            button: "#f2a900",
-            animation: "/images/success.json"
+            color: "#16a34a",
+            robot: "{{ asset('images/robot-absensi-berhasil-animasi.svg') }}",
+            button: "#16a34a",
+            buttonText: "#ffffff"
         },
         error: {
-            color: "#ef4444",
+            color: "#dc2626",
+            robot: "{{ asset('images/robot-absensi-gagal-animasi.svg') }}",
             button: "#dc2626",
-            animation: "/images/error.json"
+            buttonText: "#ffffff"
         },
         warning: {
-            color: "#facc15",
-            button: "#f59e0b",
-            animation: "/images/warning.json"
+            color: "#d97706",
+            robot: "{{ asset('images/robot-absensi-gagal-animasi.svg') }}",
+            button: "#d97706",
+            buttonText: "#ffffff"
         },
         info: {
-            color: "#3b82f6",
+            color: "#2563eb",
+            robot: "{{ asset('images/robot-absensi-berhasil-animasi.svg') }}",
             button: "#2563eb",
-            animation: "/images/info.json"
+            buttonText: "#ffffff"
         }
     };
 
     const selected = config[type] || config.info;
 
-    // ================= HTML =================
-    const html = `
-        <div class="text-center px-6 py-6">
-
-            <div id="modalAnimation"
-                 style="width:120px;height:120px;margin:auto;margin-bottom:15px">
+    modalContent.innerHTML = `
+        <div class="robot-modal">
+            <div class="robot-scene">
+                <div class="robot-shadow"></div>
+                <img
+                    class="robot-image"
+                    src="${selected.robot}"
+                    alt="${isSuccess ? 'Robot berhasil' : 'Robot gagal'}"
+                >
             </div>
 
-            <h3 class="text-2xl font-bold mb-2" style="color:${selected.color}">
-                ${title}
-            </h3>
+            <h3 id="robotModalTitle" class="robot-modal-title"></h3>
+            <p id="robotModalMessage" class="robot-modal-message"></p>
 
-            <p class="text-gray-600 mb-6">
-                ${message}
-            </p>
-
-            <button type="button"
-                onclick="closeModal(${reload})"
-                style="
-                    background:${selected.button};
-                    color:#000;
-                    padding:12px 28px;
-                    border:none;
-                    border-radius:8px;
-                    font-weight:600;
-                    cursor:pointer;
-                ">
+            <button
+                type="button"
+                id="robotModalButton"
+                class="px-10 py-3 rounded-xl font-bold shadow-md transition hover:scale-105 active:scale-95"
+            >
                 OK
             </button>
         </div>
     `;
 
-    document.getElementById("modalContent").innerHTML = html;
+    // Gunakan textContent agar pesan dari server tidak diperlakukan sebagai HTML.
+    document.getElementById("robotModalTitle").textContent = title;
+    document.getElementById("robotModalMessage").textContent = message;
+
+    const button = document.getElementById("robotModalButton");
+    button.style.backgroundColor = selected.button;
+    button.style.color = selected.buttonText;
+    button.addEventListener("click", function () {
+        closeModal(reload);
+    });
 
     if (modal) {
         modal.classList.remove("hidden");
-        modal.classList.add("animate-fadeIn");
+        modal.classList.add("flex");
     }
-
-    // ================= LOAD LOTTIE =================
-    setTimeout(() => {
-        const container = document.getElementById("modalAnimation");
-
-        if (container && typeof lottie !== "undefined") {
-            lottie.loadAnimation({
-                container: container,
-                renderer: "svg",
-                loop: true, // <-- ubah ke true
-                autoplay: true,
-                path: selected.animation
-            });
-        }
-    }, 100);
 }
-
 
 function closeModal(reload=false) {
     const modal = document.getElementById("modal");
-    if (modal) modal.classList.add("hidden");
+    if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+    }
     if (reload) location.reload();
 }
 </script>

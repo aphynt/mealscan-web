@@ -24,6 +24,7 @@ class AttendanceController extends Controller
         $currentMealType = MealTimeSetting::getCurrentMealType();
         $attendances = AttendanceLog::with('employee')
             ->whereDate('attendance_date', today())
+            ->where('meal_type', $currentMealType)
             ->latest('attendance_time')
             ->get();
 
