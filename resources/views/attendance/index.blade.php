@@ -431,10 +431,11 @@ html, body {
     padding: 6px;
 }
 #video {
+    display: block;
     width: 100%;
-    height: auto;
-    max-height: min(38vh, 340px);
-    aspect-ratio: 4 / 3;
+    height: clamp(300px, 42vh, 440px);
+    max-height: 440px;
+    aspect-ratio: auto;
     object-fit: cover;
 }
 .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child .space-y-4 {
@@ -444,13 +445,21 @@ html, body {
     margin-bottom: 6px;
 }
 #nik {
-    height: 42px;
-    font-size: 22pt !important;
+    height: 54px;
+    font-size: 25pt !important;
+    padding: 8px 14px !important;
 }
 #nama {
-    min-height: 40px;
-    padding-top: 7px;
-    padding-bottom: 7px;
+    height: 52px;
+    min-height: 52px;
+    padding: 10px 14px !important;
+    font-size: 17px !important;
+}
+.min-h-screen.bg-\\[\\#ffffff\\].flex > .w-1\\/2:first-child label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 700;
 }
 #submitBtn {
     padding-top: 11px;
@@ -522,7 +531,18 @@ html, body {
     .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child,
     .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:nth-child(2) { padding: 10px !important; }
     .min-h-screen.bg-\[\#ffffff\].flex > .w-1\/2:first-child > div { padding: 10px; }
-    #video { max-height: 30vh; }
+    #video {
+        height: clamp(260px, 34vh, 360px);
+        max-height: 360px;
+    }
+    #nik {
+        height: 48px;
+        font-size: 22pt !important;
+    }
+    #nama {
+        height: 48px;
+        min-height: 48px;
+    }
     .attendance-summary-card { min-height: 74px; padding: 7px 9px; }
     .summary-icon { font-size: 16px; margin-bottom: 3px; }
     .summary-value { font-size: 21px; }
